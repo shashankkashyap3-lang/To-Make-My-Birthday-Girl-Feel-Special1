@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { background: #000; color: #fff; display: flex; align-items: center; justify-content: center; height: 100vh; font-family: 'Georgia', serif; margin: 0; }
+        .mirror { width: 280px; height: 400px; border: 4px solid #ffd700; border-radius: 150px 150px 20px 20px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 30px #ffd700; position: relative; overflow: hidden; background: linear-gradient(45deg, #1a1a1a, #333); }
+        .text { text-align: center; font-style: italic; font-size: 1.2rem; animation: fade 3s infinite; padding: 20px; }
+        @keyframes fade { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+        .sparkle { position: absolute; background: white; border-radius: 50%; animation: twinkle 2s infinite; }
+    </style>
+</head>
+<body>
+    <div class="mirror">
+        <div class="text" id="words">Sabse Pretty...</div>
+    </div>
+    <script>
+        const traits = ["Sabse Pretty...", "Sabse Precious...", "Meri Nanhi Radha ❤️", "Duniya ki sabse pyaari smile!", "Meri Biwi jii... 💍"];
+        let i = 0;
+        setInterval(() => {
+            i = (i + 1) % traits.length;
+            document.getElementById('words').innerText = traits[i];
+        }, 3000);
+    </script>
+</body>
+</html>
